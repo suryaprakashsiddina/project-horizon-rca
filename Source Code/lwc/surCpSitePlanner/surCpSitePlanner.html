@@ -1,0 +1,164 @@
+
+<template>
+    <lightning-card
+        title="SUR-CP Site Planner"
+        icon-name="standard:opportunity">
+
+        <div class="slds-p-around_medium">
+
+            <p class="slds-text-color_weak slds-m-bottom_medium">
+                Project Horizon - Orbit SD-WAN Branch Rollout
+            </p>
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading Opportunities"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:elseif={error}>
+                <div class="slds-text-color_error">
+                    {error}
+                </div>
+            </template>
+
+            <template lwc:else>
+                <lightning-combobox
+                    label="Select Opportunity"
+                    value={selectedOpportunityId}
+                    options={opportunityOptions}
+                    onchange={handleOpportunityChange}>
+                </lightning-combobox>
+
+                <template lwc:if={hasNoOpportunities}>
+                    <p class="slds-text-color_weak">
+                        No SUR-CP Opportunities found.
+                    </p>
+                </template>
+
+                <template lwc:if={selectedOpportunity}>
+                    <p class="slds-m-top_small">
+                        Current Opportunity Amount:
+                        <lightning-formatted-number
+                            value={selectedOpportunity.Amount}
+                            format-style="currency"
+                            currency-code="USD">
+                        </lightning-formatted-number>
+                    </p>
+                </template>
+            </template>
+
+            <lightning-radio-group
+                class="slds-m-vertical_medium"
+                label="Counter Step"
+                options={stepOptions}
+                value={step}
+                type="button"
+                onchange={handleStepChange}>
+            </lightning-radio-group>
+
+            <c-sur-cp-site-counter
+                label="North"
+                value={north}
+                step={step}
+                remaining-room={remainingRoom}
+                onsitechange={handleSiteChange}>
+            </c-sur-cp-site-counter>
+
+            <c-sur-cp-site-counter
+                label="South"
+                value={south}
+                step={step}
+                remaining-room={remainingRoom}
+                onsitechange={handleSiteChange}>
+            </c-sur-cp-site-counter>
+
+            <c-sur-cp-site-counter
+                label="West"
+                value={west}
+                step={step}
+                remaining-room={remainingRoom}
+                onsitechange={handleSiteChange}>
+            </c-sur-cp-site-counter>
+
+            <div class="slds-box slds-theme_shade
+                        slds-m-vertical_medium">
+
+                <p>Total Sites: <strong>{totalSites} / 60</strong></p>
+
+                <lightning-progress-bar
+                    value={capacityPercentage}
+                    size="large">
+                </lightning-progress-bar>
+
+                <p>Remaining Capacity: {remainingRoom}</p>
+            </div>
+
+            <lightning-combobox
+                label="Bandwidth"
+                value={bandwidth}
+                options={bandwidthOptions}
+                onchange={handleBandwidthChange}>
+            </lightning-combobox>
+
+            <div class="estimate-box slds-m-top_medium">
+
+                <p class="slds-text-heading_small">
+                    Monthly License Estimate
+                </p>
+
+                <div class="estimate-value">
+                    <lightning-formatted-number
+                        value={monthlyEstimate}
+                        format-style="currency"
+                        currency-code="USD"
+                        minimum-fraction-digits="2"
+                        maximum-fraction-digits="2">
+                    </lightning-formatted-number>
+                </div>
+
+                <p class="slds-text-heading_small
+                          slds-m-top_medium">
+                    Annual License Estimate
+                </p>
+
+                <div class="estimate-value">
+                    <lightning-formatted-number
+                        value={annualEstimate}
+                        format-style="currency"
+                        currency-code="USD"
+                        minimum-fraction-digits="2"
+                        maximum-fraction-digits="2">
+                    </lightning-formatted-number>
+                </div>
+
+            </div>
+
+            <div class="slds-m-top_medium">
+
+                <lightning-button
+                    label="Save to Opportunity"
+                    variant="brand"
+                    onclick={handleSave}
+                    disabled={disableSave}>
+                </lightning-button>
+
+                <lightning-button
+                    class="slds-m-left_small"
+                    label="Reset"
+                    onclick={handleReset}
+                    disabled={isSaving}>
+                </lightning-button>
+
+            </div>
+
+            <template lwc:if={message}>
+                <p class="slds-m-top_medium" role="status">
+                    {message}
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
