@@ -36,5 +36,6 @@ The capstone brief specifies these expected outcomes. See the implementation rep
 
 ## Review the project
 
-- [Final implementation report](docs/Project-Horizon-Final-Report.pdf) for the configuration walkthrough, calculations, and test evidence.
-- [Screenshots](screenshots/) for supporting images organized by module.
+## Review the project
+
+- For the configuration walkthrough, calculations, and test evidence, see the [final implementation report](Final%20Documentation/SUR-CP-Project-Horizon.docx).
